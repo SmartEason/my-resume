@@ -3,81 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>李塬閎的個人網頁</title>
-    <link rel="stylesheet" href="style.css">
+    <title>李塬閎｜朝陽科技大學資訊工程系</title>
+    <meta name="description" content="李塬閎的個人網頁。朝陽科技大學資訊工程系學生，具備 C/C++ 與 Python 基礎，熱衷於軟體開發。">
+
+    <link rel="canonical" href="https://smarteason.github.io/my-resume/">
+    <link rel="alternate" hreflang="zh-TW" href="https://smarteason.github.io/my-resume/">
+    <link rel="alternate" hreflang="en" href="https://smarteason.github.io/my-resume/en/">
+    <link rel="alternate" hreflang="x-default" href="https://smarteason.github.io/my-resume/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="李塬閎｜朝陽科技大學資訊工程系">
+    <meta property="og:description" content="李塬閎的個人網頁。朝陽科技大學資訊工程系學生，具備 C/C++ 與 Python 基礎，熱衷於軟體開發。">
+    <meta property="og:url" content="https://smarteason.github.io/my-resume/">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:locale:alternate" content="en_US">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/main.js"></script>
 </head>
 <body>
 
-    <div class="desktop-view">
-        <div class="desktop-header">
-            <h1>歡迎來到 李塬閎 的專業履歷 (桌電端)</h1>
-            <p>朝陽科技大學 資訊工程系</p>
-        </div>
-        
-        <div class="desktop-container">
-            <div class="desktop-tabs">
-                <button onclick="toggleDesktop('desk-intro')">👨‍💻 個人簡介</button>
-                <button onclick="toggleDesktop('desk-skills')">🚀 興趣專長</button>
+    <header class="site-header">
+        <nav class="lang-switch" aria-label="語言切換">
+            <a href="index.html" lang="zh-TW" aria-current="page">中文</a>
+            <a href="en/index.html" lang="en" hreflang="en">EN</a>
+        </nav>
+        <h1>李塬閎</h1>
+        <p>朝陽科技大學 資訊工程系</p>
+    </header>
+
+    <main>
+        <div class="card">
+            <div class="tabs" role="tablist" aria-label="內容分頁">
+                <button type="button" class="tab active" role="tab" id="tab-about"
+                        aria-selected="true" aria-controls="panel-about" data-hash="about">
+                    <span aria-hidden="true">👨‍💻</span> 關於我
+                </button>
+                <button type="button" class="tab" role="tab" id="tab-skills"
+                        aria-selected="false" aria-controls="panel-skills" data-hash="skills" tabindex="-1">
+                    <span aria-hidden="true">🚀</span> 技能與興趣
+                </button>
             </div>
 
-            <div id="desk-intro" class="desktop-content-box" style="display: block;">
-                <h2>🎓 關於我</h2>
-                <hr>
+            <section class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
+                <h2><span aria-hidden="true">🎓</span> 關於我</h2>
                 <p>你好，我是<strong>李塬閎</strong>。</p>
                 <p>目前就讀於朝陽科技大學資訊工程系。我對新科技充滿熱情，熱衷於開發軟體與解決複雜的邏輯問題。在學期間致力於提升自己的軟體工程實力。</p>
-            </div>
+            </section>
 
-            <div id="desk-skills" class="desktop-content-box" style="display: none;">
-                <h2>🌟 我的能力與興趣</h2>
-                <hr>
-                <p><strong>💻 專長技能：</strong> C / C++ 基礎實作、Python 程式設計</p>
-                <p><strong>🚴 興趣愛好：</strong> 騎車 、打 Game 、羽球 </p>
-            </div>
+            <section class="panel" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills">
+                <h2><span aria-hidden="true">🌟</span> 技能與興趣</h2>
+                <h3><span aria-hidden="true">💻</span> 專長技能</h3>
+                <p>C / C++ 基礎實作、Python 程式設計</p>
+                <h3><span aria-hidden="true">🎮</span> 興趣愛好</h3>
+                <p>打 Game、羽球</p>
+            </section>
         </div>
-    </div>
+    </main>
 
-
-    <div class="mobile-view">
-        <div class="mobile-header">
-            <h2>李塬閎 (手機版名片)</h2>
-            <p>朝陽科技大學 資訊工程系</p>
-        </div>
-        
-        <div class="mobile-tabs">
-            <button onclick="toggleMobile('mob-intro')">個人簡介</button>
-            <button onclick="toggleMobile('mob-skills')">興趣專長</button>
-        </div>
-
-        <div id="mob-intro" class="mobile-content-box" style="display: block;">
-            <h3>👋 關於我</h3>
-            <p>我是李塬閎，朝陽科大資工系學生。熱衷於探索新科技與開發軟體！</p>
-        </div>
-
-        <div id="mob-skills" class="mobile-content-box" style="display: none;">
-            <h3>⚡ 專長</h3>
-            <p>C/C++、Python 程式設計</p>
-            <h3>🌟 興趣</h3>
-            <p>騎車、打 Game、羽球</p>
-        </div>
-    </div>
-
-    <script>
-        // 控制電腦版切換
-        function toggleDesktop(targetId) {
-            document.querySelectorAll('.desktop-content-box').forEach(function(el) {
-                el.style.display = 'none';
-            });
-            document.getElementById(targetId).style.display = 'block';
-        }
-
-        // 控制手機版切換
-        function toggleMobile(targetId) {
-            document.querySelectorAll('.mobile-content-box').forEach(function(el) {
-                el.style.display = 'none';
-            });
-            document.getElementById(targetId).style.display = 'block';
-        }
-    </script>
+    <footer class="site-footer">
+        <h2>聯絡方式</h2>
+        <ul>
+            <li>Email：<a href="mailto:n0952006063@gmail.com">n0952006063@gmail.com</a></li>
+            <li>GitHub：<a href="https://github.com/SmartEason">SmartEason</a></li>
+        </ul>
+        <p>© 2026 李塬閎</p>
+    </footer>
 
 </body>
 </html>

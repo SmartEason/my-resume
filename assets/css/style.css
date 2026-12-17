@@ -1,0 +1,251 @@
+/* ==========================================================
+   共用樣式表（中文版 index.html 與英文版 en/index.html 共用）
+   設計變數集中於 :root，修改顏色、間距請從這裡開始。
+   ========================================================== */
+
+:root {
+    /* 色彩 */
+    --color-primary: #1a237e;
+    --color-primary-contrast: #ffffff;
+    --color-bg: #f0f2f5;
+    --color-surface: #ffffff;
+    --color-tab-bg: #e8eaf6;
+    --color-tab-hover: #c5cae9;
+    --color-border: #d6d9ee;
+    --color-text: #1f2430;
+    --color-muted: #4a5068;
+
+    /* 字體：系統字型堆疊，不載入外部字型 */
+    --font-sans: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC",
+                 "Heiti TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-size-base: 1.125rem;
+
+    /* 版面 */
+    --page-width: 800px;
+    --radius: 12px;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    --space-panel: clamp(20px, 5vw, 40px);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--font-size-base);
+    line-height: 1.8;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+}
+
+/* ---------- 頁首 ---------- */
+.site-header {
+    background-color: var(--color-primary);
+    color: var(--color-primary-contrast);
+    text-align: center;
+    padding: 8px 16px clamp(32px, 8vw, 56px);
+}
+
+.site-header h1 {
+    margin: clamp(8px, 3vw, 24px) 0 8px;
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    line-height: 1.2;
+}
+
+.site-header p {
+    margin: 0;
+}
+
+/* 語言切換：頁首右上角 */
+.lang-switch {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.lang-switch a {
+    color: var(--color-primary-contrast);
+    padding: 10px 14px;
+    font-size: 1rem;
+    line-height: 1.4;
+    text-decoration: none;
+    opacity: 0.85;
+}
+
+.lang-switch a + a {
+    border-left: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.lang-switch a:hover {
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.lang-switch a[aria-current="page"] {
+    opacity: 1;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.site-header a:focus-visible {
+    outline: 3px solid var(--color-primary-contrast);
+    outline-offset: 2px;
+}
+
+/* ---------- 主要內容卡片 ---------- */
+main {
+    padding: 0 16px;
+}
+
+.card {
+    max-width: var(--page-width);
+    margin: clamp(20px, 4vw, 40px) auto;
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+/* ---------- 分頁（tab） ----------
+   無 JavaScript 時不顯示 tab 列，所有內容直接展開；
+   main.js 載入後會在 <html> 加上 .js 才啟用 tab 介面。 */
+.tabs {
+    display: none;
+    background: var(--color-tab-bg);
+}
+
+.js .tabs {
+    display: flex;
+}
+
+.tab {
+    flex: 1;
+    padding: 18px 12px;
+    font: inherit;
+    color: var(--color-primary);
+    text-align: center;
+    background: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.tab:hover {
+    background: var(--color-tab-hover);
+}
+
+.tab.active {
+    font-weight: 700;
+    background: var(--color-surface);
+    border-bottom-color: var(--color-primary);
+}
+
+.tab:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: -6px;
+}
+
+.panel {
+    padding: var(--space-panel);
+}
+
+.panel[hidden] {
+    display: none;
+}
+
+/* 無 JS 時多個區塊連續展開，以分隔線區隔 */
+.panel + .panel {
+    border-top: 1px solid var(--color-border);
+}
+
+/* 標題置中、內文靠左 */
+.panel h2 {
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    text-align: center;
+    color: var(--color-primary);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.panel h3 {
+    margin: 24px 0 4px;
+    text-align: center;
+}
+
+.panel p {
+    margin: 0 0 16px;
+    text-align: left;
+}
+
+.panel p:last-child {
+    margin-bottom: 0;
+}
+
+/* ---------- 頁尾 ---------- */
+.site-footer {
+    padding: 8px 16px 40px;
+    text-align: center;
+    color: var(--color-muted);
+    font-size: 1rem;
+}
+
+.site-footer h2 {
+    margin: 0 0 8px;
+    font-size: 1.125rem;
+    color: var(--color-primary);
+}
+
+.site-footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 24px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+}
+
+.site-footer a {
+    color: var(--color-primary);
+    overflow-wrap: anywhere;
+}
+
+.site-footer a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.site-footer a:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* ---------- 小螢幕 ---------- */
+@media (max-width: 600px) {
+    :root {
+        --font-size-base: 1rem;
+    }
+
+    .tab {
+        padding: 14px 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
